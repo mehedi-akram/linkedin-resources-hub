@@ -70,7 +70,8 @@ const CATS=[
 {id:"visual",label:"ছবি ও ব্যানার"},
 {id:"skills",label:"স্কিল ও এন্ডোর্সমেন্ট"},
 {id:"video",label:"ভিডিও টিউটোরিয়াল"},
-{id:"tool",label:"ফ্রি অডিট টুল"}];
+{id:"tool",label:"ফ্রি অডিট টুল"},
+{id:"mine",label:"আমার রিসোর্স"}];
 const R=[
 {c:"guide",t:"গাইড",n:"The Ultimate LinkedIn Profile Optimization Guide [2026 Edition]",d:"৪০+ লেসনের ফ্রি কোর্স-গাইড — প্রোফাইলের প্রতিটা সেকশন ধরে ধরে, নিয়মিত আপডেট হয়।",s:"Leaders Social · Fox Tucker",u:"https://learn.leaders.social/free-linkedin-course/the-ultimate-linkedin-profile-optimization-guide-2026-edition/"},
 {c:"guide",t:"গাইড",n:"LinkedIn Profile Optimization: 2026 Best Practices for Every Section",d:"প্রতিটা সেকশনের best practices, সার্চ র‍্যাংকিংয়ের কাজের ধরন আর কোয়ার্টারি আপডেট রুটিন।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-profile-optimization-guide/"},
@@ -96,7 +97,10 @@ const R=[
 {c:"video",t:"ভিডিও",n:"How To Fix Your LinkedIn Profile In 10 Mins (১২:৩৮)",d:"দ্রুত ফিক্স — ১০ মিনিটে প্রোফাইল ঠিক করার ধাপ।",s:"YouTube",u:"https://www.youtube.com/watch?v=udHezrKDswE"},
 {c:"tool",t:"টুল",n:"LinkedIn Profile Score Checker",d:"প্রোফাইল URL দিলে ৬০ সেকেন্ডে ০–১০০ স্কোর, সাইনআপ লাগে না।",s:"LinkedOptimizer",u:"https://linkedoptimizer.ai/linkedin-profile-score"},
 {c:"tool",t:"টুল",n:"LinkedIn Profile Gap Analysis",d:"AI স্ক্যান করে headline, About, experience, skills-এর গ্যাপ বলে দেয়।",s:"LinkedOptimizer",u:"https://linkedoptimizer.ai/linkedin-profile-analyzer"},
-{c:"tool",t:"টুল",n:"Free LinkedIn Profile Checker and Review",d:"পাবলিক লিংক দিলে ফ্রি রিভিউ — কী কমছে দেখায়।",s:"LinkedCheck",u:"https://linkedcheck.com/linkedin-profile-checker"}
+{c:"tool",t:"টুল",n:"Free LinkedIn Profile Checker and Review",d:"পাবলিক লিংক দিলে ফ্রি রিভিউ — কী কমছে দেখায়।",s:"LinkedCheck",u:"https://linkedcheck.com/linkedin-profile-checker"},
+{c:"mine",t:"পোস্ট",n:"LinkedIn Headline টেমপ্লেট — চাকরিধারী আর চাকরিখোঁজা, দুজনের জন্যই কপি-পেস্ট রেডি",d:"বাংলায় কপি-পেস্ট রেডি headline টেমপ্লেট — দুই ধরনের প্রোফাইলের জন্য।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/linkedin-profile-headline-templates"},
+{c:"mine",t:"পোস্ট",n:"7 Step Personal Branding Blueprint",d:"৭ ধাপে পার্সোনাল ব্র্যান্ড সাজানোর ব্লুপ্রিন্ট — প্রোফাইলের ভিত্তি।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/7-step-personal-branding-blueprint"},
+{c:"mine",t:"পোস্ট",n:"এই ১টা কারণে আপনার ব্র্যান্ড সফল হচ্ছে না",d:"৯০% ব্র্যান্ড সফল না হওয়ার কারণ — পজিশনিং স্পষ্ট না করা।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/0da"}
 ];
 const pills=document.getElementById("pills"),grid=document.getElementById("grid"),empty=document.getElementById("empty");
 const counts={};R.forEach(r=>counts[r.c]=(counts[r.c]||0)+1);counts.all=R.length;
