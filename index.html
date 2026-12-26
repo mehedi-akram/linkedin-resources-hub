@@ -47,6 +47,8 @@ footer .who{font-family:'Fraunces','Tiro Bangla',serif;font-size:17px;color:var(
 footer .slogan{font-family:'DM Sans';font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-top:6px;}
 footer .note{font-family:'Tiro Bangla';font-size:14px;color:rgba(245,240,236,.55);margin-top:10px;}
 @media(max-width:640px){.wrap{padding:36px 16px 60px}.grid{grid-template-columns:1fr}}
+.pill.sub{font-size:10px;padding:3px 9px;letter-spacing:.06em;}
+#subpills{margin-top:8px;}
 </style>
 </head>
 <body>
@@ -76,68 +78,74 @@ footer .note{font-family:'Tiro Bangla';font-size:14px;color:rgba(245,240,236,.55
 </footer>
 </div>
 <script>
-const CATS=[
+const MAINS=[
 {id:"all",label:"সব"},
-{id:"guide",label:"সম্পূর্ণ গাইড"},
-{id:"course",label:"ফ্রি কোর্স"},
-{id:"headline",label:"হেডলাইন লেখা"},
-{id:"about",label:"About সেকশন"},
-{id:"visual",label:"ছবি ও ব্যানার"},
-{id:"skills",label:"স্কিল ও এন্ডোর্সমেন্ট"},
-{id:"video",label:"ভিডিও টিউটোরিয়াল"},
-{id:"tool",label:"ফ্রি অডিট টুল"},
-{id:"mine",label:"আমার রিসোর্স"},
+{id:"profile",label:"লিংকডইন প্রোফাইল অপটিমাইজেশন"},
 {id:"content",label:"কনটেন্ট স্ট্র্যাটেজি ও রাইটিং"},
-{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং"},
-{id:"bd",label:"বাংলাদেশি লেখকদের গাইড ও বই"}];
+{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং"}];
+const CATS=[
+{id:"guide",label:"সম্পূর্ণ গাইড",p:"profile"},
+{id:"course",label:"ফ্রি কোর্স",p:"profile"},
+{id:"headline",label:"হেডলাইন লেখা",p:"profile"},
+{id:"about",label:"About সেকশন",p:"profile"},
+{id:"visual",label:"ছবি ও ব্যানার",p:"profile"},
+{id:"skills",label:"স্কিল ও এন্ডোর্সমেন্ট",p:"profile"},
+{id:"video",label:"ভিডিও টিউটোরিয়াল",p:"profile"},
+{id:"tool",label:"ফ্রি অডিট টুল",p:"profile"},
+{id:"content",label:"কনটেন্ট স্ট্র্যাটেজি ও রাইটিং",p:"content"},
+{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং",p:"branding"},
+{id:"mine",label:"আমার রিসোর্স",p:"cross"},
+{id:"bd",label:"বাংলাদেশি লেখকদের গাইড ও বই",p:"cross"}];
 const R=[
-{c:"bd",t:"বই",n:"লিংকড-ইনে ক্যারিয়ার",d:"পুরো বইটাই লিংকডইন-স্পেসিফিক — চ্যাপ্টার ধরে ধরে লেখা, স্ক্রিনশট, চেকলিস্ট ও সামারিসহ।",s:"আব্দুল্লাহ আল মামুন · রুশদা প্রকাশ",u:"https://www.rokomari.com/book/437331/linkdin-e-career"},
-{c:"bd",t:"বই",n:"পার্সোনাল ব্র্যান্ডিং",d:"লিংকডইনসহ পার্সোনাল ব্র্যান্ড গড়ার জনপ্রিয় বাংলা বই — রকমারিতে ৫৯ রিভিউ।",s:"তাজদীন হাসান, সোহান হায়দার, রাফিদ চৌধুরী · অদম্য প্রকাশ",u:"https://www.rokomari.com/book/209998/পার্সোনাল-ব্র্যান্ডিং"},
-{c:"bd",t:"বই",n:"লিংকডইন মার্কেটিং",d:"চাকরির প্রতিযোগিতায় লিংকডইনকে হাতিয়ার বানানোর বাংলা বই।",s:"প্রলয় হাসান · জ্ঞানকোষ প্রকাশনী",u:"https://www.rokomari.com/book/286863/linkdin-marketing"},
-{c:"bd",t:"গাইড",n:"লিংকডইন প্রোফাইল সেটআপ ও অপটিমাইজেশন (A to Z)",d:"বাংলায় ধাপে ধাপে পুরো গাইড — ফটো, হেডলাইন, About, কাস্টম URL থেকে প্রোফাইল SEO পর্যন্ত।",s:"JhotpotInfo",u:"https://www.jhotpotinfo.com/2025/03/a-to-z.html"},
-{c:"bd",t:"গাইড",n:"কিভাবে একটি লিংকডইন প্রোফাইল তৈরি করবেন",d:"একদম শূন্য থেকে প্রফেশনাল প্রোফাইল — বাংলায় নতুনদের জন্য।",s:"Times IT",u:"https://timesitbd.com/blog/kivabe-akti-linkedin-profile-make-korben/"},
-{c:"bd",t:"গাইড",n:"লিংকডইন থেকে আয় করার সহজ ১০টি উপায়",d:"প্রোফাইল অপটিমাইজেশন থেকে লিংকডইনে ইনকাম — পূর্ণাঙ্গ বাংলা গাইড।",s:"MSB Academy",u:"https://msbacademy.com/earn-from-linkedin/"},
-{c:"bd",t:"গাইড",n:"LinkedIn Optimization in Bangladesh",d:"বাংলাদেশি পেশাজীবীদের জন্য বিস্তারিত গাইড — headline, about, skills, recommendation সব।",s:"Amrito Mondol",u:"https://www.amritomondol.com/linkedin-optimization-in-bangladesh/"},
-{c:"bd",t:"ভিডিও",n:"LinkedIn Profile Create & Optimization — Masterclass বাংলা",d:"এক ভিডিওতে প্রোফাইল তৈরি ও অপটিমাইজেশন — ফ্রি বাংলা ক্লাস।",s:"YouTube",u:"https://www.youtube.com/watch?v=2FKaAT8BY_c"},
-{c:"bd",t:"ভিডিও",n:"LinkedIn Tutorial in Bangla — প্লেলিস্ট",d:"লেসন-বাই-লেসন বাংলা সিরিজ — হেডলাইন, About সেকশনসহ।",s:"Dipro Prattoy · YouTube",u:"https://www.youtube.com/playlist?list=PLHJn-3Nf-BHt05oh0Ng1-IyXYyHYQJIVq"},
-{c:"guide",t:"গাইড",n:"The Ultimate LinkedIn Profile Optimization Guide [2026 Edition]",d:"৪০+ লেসনের ফ্রি কোর্স-গাইড — প্রোফাইলের প্রতিটা সেকশন ধরে ধরে, নিয়মিত আপডেট হয়।",s:"Leaders Social · Fox Tucker",u:"https://learn.leaders.social/free-linkedin-course/the-ultimate-linkedin-profile-optimization-guide-2026-edition/"},
-{c:"guide",t:"গাইড",n:"LinkedIn Profile Optimization: 2026 Best Practices for Every Section",d:"প্রতিটা সেকশনের best practices, সার্চ র‍্যাংকিংয়ের কাজের ধরন আর কোয়ার্টারি আপডেট রুটিন।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-profile-optimization-guide/"},
-{c:"guide",t:"গাইড",n:"LinkedIn Profile Optimization: Complete Guide [2026]",d:"হেডলাইন থেকে সেটিংস — সম্পূর্ণ গাইড, ক্যারিয়ার গ্যাপ আর recruiter কানেকশনের উত্তরসহ।",s:"JobSprout",u:"https://www.jobsprout.ai/blog/linkedin-profile-guide"},
-{c:"guide",t:"গাইড",n:"LinkedIn profile optimization: the full checklist",d:"১১টা সেকশনের ফুল চেকলিস্ট — কোনটা আগে ঠিক করবেন তার অগ্রাধিকার ক্রমসহ।",s:"Taplio",u:"https://taplio.com/blog/linkedin-profile-optimization-tips"},
-{c:"course",t:"কোর্স",n:"Free LinkedIn Course — All Lessons (40+)",d:"৪০+ ফ্রি লেসন, নো সাইনআপ, নো কস্ট — প্রোফাইল, পেজ, স্ট্র্যাটেজি সব।",s:"Leaders Social",u:"https://learn.leaders.social/free-linkedin-course/"},
-{c:"course",t:"কোর্স",n:"LinkedIn Marketing — Free Course with Certificate",d:"প্রোফাইল অপটিমাইজেশন + reach + targeting — ফ্রি কোর্স, লাইফটাইম অ্যাক্সেস।",s:"Great Learning",u:"https://www.mygreatlearning.com/academy/learn-for-free/courses/linkedin-marketing"},
-{c:"course",t:"কোর্স",n:"Optimizing Your LinkedIn Profile with SEO — Free Course",d:"কীওয়ার্ড বেছে headline, About, experience, skills পর্যন্ত প্রতিটা সেকশন অপটিমাইজ করা শেখায় — ৩৭ মিনিট, ৮ লেসন, ফ্রি।",s:"Semrush Academy",u:"https://www.udemy.com/course/optimizing-your-linkedin-profile-with-seo/"},
- {c:"content",t:"গাইড",n:"LinkedIn Content ফ্রি গাইড — ৭ চ্যাপ্টার + ৩৭ গাইড",d:"কী পোস্ট দেবেন থেকে হুক, ফরম্যাট, প্রোফাইল, অ্যালগরিদম — সব ফ্রি, নো সাইনআপ, সাথে ৩টা ফ্রি টুল।",s:"linkedincontent.co",u:"https://linkedincontent.co/"},
- {c:"content",t:"গাইড",n:"LinkedIn Content Strategy: 7-Step Framework",d:"৭-ধাপের স্ট্র্যাটেজি ফ্রেমওয়ার্ক + ফ্রি টেমপ্লেট — পিলার, ক্যাডেন্স, KPI সহ।",s:"Postiv.ai",u:"https://postiv.ai/blog/linkedin-content-strategy-2025"},
- {c:"branding",t:"গাইড",n:"Personal Branding on LinkedIn — Complete Guide",d:"১২-সপ্তাহের অ্যাকশন প্ল্যানসহ পার্সোনাল ব্র্যান্ডিং সিরিয়াসলি গোছানো গাইড।",s:"Meet Lea",u:"https://meet-lea.com/en/blog/personal-branding-linkedin"},
- {c:"content",t:"গাইড",n:"LinkedIn Post Hooks: ৩০টা ফার্স্ট-লাইন ফর্মুলা",d:"৩০টা হুক ফর্মুলা আসল উদাহরণসহ — কপি করে সরাসরি ওপেনার লেখা যায়।",s:"LigoSocial",u:"https://ligosocial.com/blog/linkedin-post-hooks-30-first-line-formulas"},
- {c:"content",t:"গাইড",n:"Content Pillars Framework (2026)",d:"৩-৫টা কনটেন্ট পিলার কীভাবে বেছে নিয়মিত পোস্ট করলে অ্যালগরিদম চিনে নেয় — সম্পূর্ণ ফ্রেমওয়ার্ক।",s:"GetViews.AI",u:"https://getviews.ai/blog/linkedin-content-pillars-guide"},
- {c:"branding",t:"গাইড",n:"Personal Brand Workbook (ফ্রি PDF)",d:"PwC-র ব্র্যান্ড-ওয়ার্কবুক: স্ট্রেংথ থেকে স্টোরি, LinkedIn প্রোফাইল পর্যন্ত এক্সারসাইজসহ ফ্রি PDF।",s:"PwC",u:"https://cee.pwc.com/assets/downloads/personal_brand_workbook.pdf"},
- {c:"branding",t:"গাইড",n:"Personal Branding Worksheet (Copy & Use)",d:"৫ সেকশনের প্রম্পট-ওয়ার্কশিট: নিশ, গল্প-প্রুফ, ভ্যালু, ভ্যালু প্রপ, এক লাইনের ব্র্যান্ড স্টেটমেন্ট।",s:"Entrepreneurs HQ",u:"https://entrepreneurshq.com/personal-branding-worksheet/"},
-{c:"headline",t:"গাইড",n:"50+ LinkedIn Headline Examples That Get You Recruited",d:"৫-পার্ট ফর্মুলা, ৫০+ টেমপ্লেট, ২২০ ক্যারেক্টার কীভাবে ভরবেন।",s:"Jobscan",u:"https://www.jobscan.co/blog/impactful-linkedin-headline-examples/"},
-{c:"headline",t:"গাইড",n:"How to Write a Professional LinkedIn Headline [+ Examples]",d:"হেডলাইনের কাঠামো আর এক্সাম্পল — recruiter-এর চোখে কী দেখায়।",s:"HubSpot",u:"https://blog.hubspot.com/sales/how-to-write-an-effective-linkedin-headline"},
-{c:"about",t:"গাইড",n:"LinkedIn About Section (2026): Templates + Examples That Convert",d:"About-এর ফুল ন্যারেটিভ — হুক, প্রুফ, CTA; টেমপ্লেটসহ।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-about-section-guide/"},
-{c:"about",t:"গাইড",n:"LinkedIn About Section Examples: 15 Summaries for 2027",d:"১৫টা সাম্প্রতিক এক্সাম্পল — ক্যারেক্টার লিমিট, fold রুল, বুলেট-ইমোজি প্রশ্নের উত্তরসহ।",s:"VoiceMoat",u:"https://voicemoat.com/blog/linkedin-about-section-examples"},
-{c:"visual",t:"গাইড",n:"16 Best LinkedIn Banner Ideas and Examples",d:"ব্যানারে কী বসাবেন, কোথায় টেক্সট বসাবেন না — ১৬ আইডিয়া আর এক্সাম্পল।",s:"Zapier",u:"https://zapier.com/blog/linkedin-banner-ideas/"},
-{c:"skills",t:"গাইড",n:"LinkedIn Skills Strategy: How to Order, Endorse, and Leverage Skills",d:"স্কিল অর্ডার, অ্যাসেসমেন্ট ব্যাজ, ৫০–৭৫ স্কিল স্ট্র্যাটেজি।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-skills-ordering-strategy/"},
-{c:"skills",t:"গাইড",n:"LinkedIn Skills & Endorsements: The Ultimate Guide for 2026",d:"LinkedIn SEO — কী-ওয়ার্ড কোথায় বসে, ৫০ স্কিল কীভাবে বাছবেন।",s:"LinkedInRank",u:"https://linkedinrank.com/blogs/linkedin-skills-endorsements-guide"},
-{c:"video",t:"ভিডিও",n:"FREE LinkedIn Optimization Course — Every Section (৩০:৫৫)",d:"প্রতিটা সেকশনের অপটিমাইজেশন — এক ভিডিওতে পুরো কোর্স।",s:"YouTube",u:"https://www.youtube.com/watch?v=qfL4K_afFRE"},
-{c:"video",t:"ভিডিও",n:"How to Optimize Your LinkedIn Profile — Step by Step with Demos",d:"ডেমোসহ ধাপে ধাপে — recruiter-এর নজরে আসা।",s:"YouTube",u:"https://www.youtube.com/watch?v=KZt3L6P4IXw"},
-{c:"video",t:"প্লেলিস্ট",n:"LinkedIn Profile Optimization Guide — Playlist",d:"প্রোফাইল অপটিমাইজেশনের একাধিক ভিডিওর সিরিজ — লিড জেনারেশন, সার্চ র‍্যাংক, ব্র্যান্ড।",s:"YouTube",u:"https://www.youtube.com/playlist?list=PL40rJAup6PmHQAKYGW1zixrimju4HTejs"},
-{c:"video",t:"ভিডিও",n:"How To Fix Your LinkedIn Profile In 10 Mins (১২:৩৮)",d:"দ্রুত ফিক্স — ১০ মিনিটে প্রোফাইল ঠিক করার ধাপ।",s:"YouTube",u:"https://www.youtube.com/watch?v=udHezrKDswE"},
-{c:"tool",t:"টুল",n:"LinkedIn Profile Score Checker",d:"প্রোফাইল URL দিলে ৬০ সেকেন্ডে ০–১০০ স্কোর, সাইনআপ লাগে না।",s:"LinkedOptimizer",u:"https://linkedoptimizer.ai/linkedin-profile-score"},
-{c:"tool",t:"টুল",n:"LinkedIn Profile Gap Analysis",d:"AI স্ক্যান করে headline, About, experience, skills-এর গ্যাপ বলে দেয়।",s:"LinkedOptimizer",u:"https://linkedoptimizer.ai/linkedin-profile-analyzer"},
-{c:"mine",t:"পোস্ট",n:"LinkedIn Headline টেমপ্লেট — চাকরিধারী আর চাকরিখোঁজা, দুজনের জন্যই কপি-পেস্ট রেডি",d:"বাংলায় কপি-পেস্ট রেডি headline টেমপ্লেট — দুই ধরনের প্রোফাইলের জন্য।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/linkedin-profile-headline-templates"},
-{c:"mine",t:"পোস্ট",n:"7 Step Personal Branding Blueprint",d:"৭ ধাপে পার্সোনাল ব্র্যান্ড সাজানোর ব্লুপ্রিন্ট — প্রোফাইলের ভিত্তি।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/7-step-personal-branding-blueprint"},
-{c:"mine",t:"পোস্ট",n:"এই ১টা কারণে আপনার ব্র্যান্ড সফল হচ্ছে না",d:"৯০% ব্র্যান্ড সফল না হওয়ার কারণ — পজিশনিং স্পষ্ট না করা।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/0da"}
+{c:"bd",g:"profile",t:"বই",n:"লিংকড-ইনে ক্যারিয়ার",d:"পুরো বইটাই লিংকডইন-স্পেসিফিক — চ্যাপ্টার ধরে ধরে লেখা, স্ক্রিনশট, চেকলিস্ট ও সামারিসহ।",s:"আব্দুল্লাহ আল মামুন · রুশদা প্রকাশ",u:"https://www.rokomari.com/book/437331/linkdin-e-career"},
+{c:"bd",g:"branding",t:"বই",n:"পার্সোনাল ব্র্যান্ডিং",d:"লিংকডইনসহ পার্সোনাল ব্র্যান্ড গড়ার জনপ্রিয় বাংলা বই — রকমারিতে ৫৯ রিভিউ।",s:"তাজদীন হাসান, সোহান হায়দার, রাফিদ চৌধুরী · অদম্য প্রকাশ",u:"https://www.rokomari.com/book/209998/পার্সোনাল-ব্র্যান্ডিং"},
+{c:"bd",g:"content",t:"বই",n:"লিংকডইন মার্কেটিং",d:"চাকরির প্রতিযোগিতায় লিংকডইনকে হাতিয়ার বানানোর বাংলা বই।",s:"প্রলয় হাসান · জ্ঞানকোষ প্রকাশনী",u:"https://www.rokomari.com/book/286863/linkdin-marketing"},
+{c:"bd",g:"profile",t:"গাইড",n:"লিংকডইন প্রোফাইল সেটআপ ও অপটিমাইজেশন (A to Z)",d:"বাংলায় ধাপে ধাপে পুরো গাইড — ফটো, হেডলাইন, About, কাস্টম URL থেকে প্রোফাইল SEO পর্যন্ত।",s:"JhotpotInfo",u:"https://www.jhotpotinfo.com/2025/03/a-to-z.html"},
+{c:"bd",g:"profile",t:"গাইড",n:"কিভাবে একটি লিংকডইন প্রোফাইল তৈরি করবেন",d:"একদম শূন্য থেকে প্রফেশনাল প্রোফাইল — বাংলায় নতুনদের জন্য।",s:"Times IT",u:"https://timesitbd.com/blog/kivabe-akti-linkedin-profile-make-korben/"},
+{c:"bd",g:"content",t:"গাইড",n:"লিংকডইন থেকে আয় করার সহজ ১০টি উপায়",d:"প্রোফাইল অপটিমাইজেশন থেকে লিংকডইনে ইনকাম — পূর্ণাঙ্গ বাংলা গাইড।",s:"MSB Academy",u:"https://msbacademy.com/earn-from-linkedin/"},
+{c:"bd",g:"profile",t:"গাইড",n:"LinkedIn Optimization in Bangladesh",d:"বাংলাদেশি পেশাজীবীদের জন্য বিস্তারিত গাইড — headline, about, skills, recommendation সব।",s:"Amrito Mondol",u:"https://www.amritomondol.com/linkedin-optimization-in-bangladesh/"},
+{c:"bd",g:"profile",t:"ভিডিও",n:"LinkedIn Profile Create & Optimization — Masterclass বাংলা",d:"এক ভিডিওতে প্রোফাইল তৈরি ও অপটিমাইজেশন — ফ্রি বাংলা ক্লাস।",s:"YouTube",u:"https://www.youtube.com/watch?v=2FKaAT8BY_c"},
+{c:"bd",g:"profile",t:"ভিডিও",n:"LinkedIn Tutorial in Bangla — প্লেলিস্ট",d:"লেসন-বাই-লেসন বাংলা সিরিজ — হেডলাইন, About সেকশনসহ।",s:"Dipro Prattoy · YouTube",u:"https://www.youtube.com/playlist?list=PLHJn-3Nf-BHt05oh0Ng1-IyXYyHYQJIVq"},
+{c:"guide",g:"profile",t:"গাইড",n:"The Ultimate LinkedIn Profile Optimization Guide [2026 Edition]",d:"৪০+ লেসনের ফ্রি কোর্স-গাইড — প্রোফাইলের প্রতিটা সেকশন ধরে ধরে, নিয়মিত আপডেট হয়।",s:"Leaders Social · Fox Tucker",u:"https://learn.leaders.social/free-linkedin-course/the-ultimate-linkedin-profile-optimization-guide-2026-edition/"},
+{c:"guide",g:"profile",t:"গাইড",n:"LinkedIn Profile Optimization: 2026 Best Practices for Every Section",d:"প্রতিটা সেকশনের best practices, সার্চ র‍্যাংকিংয়ের কাজের ধরন আর কোয়ার্টারি আপডেট রুটিন।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-profile-optimization-guide/"},
+{c:"guide",g:"profile",t:"গাইড",n:"LinkedIn Profile Optimization: Complete Guide [2026]",d:"হেডলাইন থেকে সেটিংস — সম্পূর্ণ গাইড, ক্যারিয়ার গ্যাপ আর recruiter কানেকশনের উত্তরসহ।",s:"JobSprout",u:"https://www.jobsprout.ai/blog/linkedin-profile-guide"},
+{c:"guide",g:"profile",t:"গাইড",n:"LinkedIn profile optimization: the full checklist",d:"১১টা সেকশনের ফুল চেকলিস্ট — কোনটা আগে ঠিক করবেন তার অগ্রাধিকার ক্রমসহ।",s:"Taplio",u:"https://taplio.com/blog/linkedin-profile-optimization-tips"},
+{c:"course",g:"profile",t:"কোর্স",n:"Free LinkedIn Course — All Lessons (40+)",d:"৪০+ ফ্রি লেসন, নো সাইনআপ, নো কস্ট — প্রোফাইল, পেজ, স্ট্র্যাটেজি সব।",s:"Leaders Social",u:"https://learn.leaders.social/free-linkedin-course/"},
+{c:"course",g:"content",t:"কোর্স",n:"LinkedIn Marketing — Free Course with Certificate",d:"প্রোফাইল অপটিমাইজেশন + reach + targeting — ফ্রি কোর্স, লাইফটাইম অ্যাক্সেস।",s:"Great Learning",u:"https://www.mygreatlearning.com/academy/learn-for-free/courses/linkedin-marketing"},
+{c:"course",g:"profile",t:"কোর্স",n:"Optimizing Your LinkedIn Profile with SEO — Free Course",d:"কীওয়ার্ড বেছে headline, About, experience, skills পর্যন্ত প্রতিটা সেকশন অপটিমাইজ করা শেখায় — ৩৭ মিনিট, ৮ লেসন, ফ্রি।",s:"Semrush Academy",u:"https://www.udemy.com/course/optimizing-your-linkedin-profile-with-seo/"},
+ {c:"content",g:"content",t:"গাইড",n:"LinkedIn Content ফ্রি গাইড — ৭ চ্যাপ্টার + ৩৭ গাইড",d:"কী পোস্ট দেবেন থেকে হুক, ফরম্যাট, প্রোফাইল, অ্যালগরিদম — সব ফ্রি, নো সাইনআপ, সাথে ৩টা ফ্রি টুল।",s:"linkedincontent.co",u:"https://linkedincontent.co/"},
+ {c:"content",g:"content",t:"গাইড",n:"LinkedIn Content Strategy: 7-Step Framework",d:"৭-ধাপের স্ট্র্যাটেজি ফ্রেমওয়ার্ক + ফ্রি টেমপ্লেট — পিলার, ক্যাডেন্স, KPI সহ।",s:"Postiv.ai",u:"https://postiv.ai/blog/linkedin-content-strategy-2025"},
+ {c:"branding",g:"branding",t:"গাইড",n:"Personal Branding on LinkedIn — Complete Guide",d:"১২-সপ্তাহের অ্যাকশন প্ল্যানসহ পার্সোনাল ব্র্যান্ডিং সিরিয়াসলি গোছানো গাইড।",s:"Meet Lea",u:"https://meet-lea.com/en/blog/personal-branding-linkedin"},
+ {c:"content",g:"content",t:"গাইড",n:"LinkedIn Post Hooks: ৩০টা ফার্স্ট-লাইন ফর্মুলা",d:"৩০টা হুক ফর্মুলা আসল উদাহরণসহ — কপি করে সরাসরি ওপেনার লেখা যায়।",s:"LigoSocial",u:"https://ligosocial.com/blog/linkedin-post-hooks-30-first-line-formulas"},
+ {c:"content",g:"content",t:"গাইড",n:"Content Pillars Framework (2026)",d:"৩-৫টা কনটেন্ট পিলার কীভাবে বেছে নিয়মিত পোস্ট করলে অ্যালগরিদম চিনে নেয় — সম্পূর্ণ ফ্রেমওয়ার্ক।",s:"GetViews.AI",u:"https://getviews.ai/blog/linkedin-content-pillars-guide"},
+ {c:"branding",g:"branding",t:"গাইড",n:"Personal Brand Workbook (ফ্রি PDF)",d:"PwC-র ব্র্যান্ড-ওয়ার্কবুক: স্ট্রেংথ থেকে স্টোরি, LinkedIn প্রোফাইল পর্যন্ত এক্সারসাইজসহ ফ্রি PDF।",s:"PwC",u:"https://cee.pwc.com/assets/downloads/personal_brand_workbook.pdf"},
+ {c:"branding",g:"branding",t:"গাইড",n:"Personal Branding Worksheet (Copy & Use)",d:"৫ সেকশনের প্রম্পট-ওয়ার্কশিট: নিশ, গল্প-প্রুফ, ভ্যালু, ভ্যালু প্রপ, এক লাইনের ব্র্যান্ড স্টেটমেন্ট।",s:"Entrepreneurs HQ",u:"https://entrepreneurshq.com/personal-branding-worksheet/"},
+{c:"headline",g:"profile",t:"গাইড",n:"50+ LinkedIn Headline Examples That Get You Recruited",d:"৫-পার্ট ফর্মুলা, ৫০+ টেমপ্লেট, ২২০ ক্যারেক্টার কীভাবে ভরবেন।",s:"Jobscan",u:"https://www.jobscan.co/blog/impactful-linkedin-headline-examples/"},
+{c:"headline",g:"profile",t:"গাইড",n:"How to Write a Professional LinkedIn Headline [+ Examples]",d:"হেডলাইনের কাঠামো আর এক্সাম্পল — recruiter-এর চোখে কী দেখায়।",s:"HubSpot",u:"https://blog.hubspot.com/sales/how-to-write-an-effective-linkedin-headline"},
+{c:"about",g:"profile",t:"গাইড",n:"LinkedIn About Section (2026): Templates + Examples That Convert",d:"About-এর ফুল ন্যারেটিভ — হুক, প্রুফ, CTA; টেমপ্লেটসহ।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-about-section-guide/"},
+{c:"about",g:"profile",t:"গাইড",n:"LinkedIn About Section Examples: 15 Summaries for 2027",d:"১৫টা সাম্প্রতিক এক্সাম্পল — ক্যারেক্টার লিমিট, fold রুল, বুলেট-ইমোজি প্রশ্নের উত্তরসহ।",s:"VoiceMoat",u:"https://voicemoat.com/blog/linkedin-about-section-examples"},
+{c:"visual",g:"profile",t:"গাইড",n:"16 Best LinkedIn Banner Ideas and Examples",d:"ব্যানারে কী বসাবেন, কোথায় টেক্সট বসাবেন না — ১৬ আইডিয়া আর এক্সাম্পল।",s:"Zapier",u:"https://zapier.com/blog/linkedin-banner-ideas/"},
+{c:"skills",g:"profile",t:"গাইড",n:"LinkedIn Skills Strategy: How to Order, Endorse, and Leverage Skills",d:"স্কিল অর্ডার, অ্যাসেসমেন্ট ব্যাজ, ৫০–৭৫ স্কিল স্ট্র্যাটেজি।",s:"CareerBldr",u:"https://careerbldr.com/blog/linkedin-skills-ordering-strategy/"},
+{c:"skills",g:"profile",t:"গাইড",n:"LinkedIn Skills & Endorsements: The Ultimate Guide for 2026",d:"LinkedIn SEO — কী-ওয়ার্ড কোথায় বসে, ৫০ স্কিল কীভাবে বাছবেন।",s:"LinkedInRank",u:"https://linkedinrank.com/blogs/linkedin-skills-endorsements-guide"},
+{c:"video",g:"profile",t:"ভিডিও",n:"FREE LinkedIn Optimization Course — Every Section (৩০:৫৫)",d:"প্রতিটা সেকশনের অপটিমাইজেশন — এক ভিডিওতে পুরো কোর্স।",s:"YouTube",u:"https://www.youtube.com/watch?v=qfL4K_afFRE"},
+{c:"video",g:"profile",t:"ভিডিও",n:"How to Optimize Your LinkedIn Profile — Step by Step with Demos",d:"ডেমোসহ ধাপে ধাপে — recruiter-এর নজরে আসা।",s:"YouTube",u:"https://www.youtube.com/watch?v=KZt3L6P4IXw"},
+{c:"video",g:"profile",t:"প্লেলিস্ট",n:"LinkedIn Profile Optimization Guide — Playlist",d:"প্রোফাইল অপটিমাইজেশনের একাধিক ভিডিওর সিরিজ — লিড জেনারেশন, সার্চ র‍্যাংক, ব্র্যান্ড।",s:"YouTube",u:"https://www.youtube.com/playlist?list=PL40rJAup6PmHQAKYGW1zixrimju4HTejs"},
+{c:"video",g:"profile",t:"ভিডিও",n:"How To Fix Your LinkedIn Profile In 10 Mins (১২:৩৮)",d:"দ্রুত ফিক্স — ১০ মিনিটে প্রোফাইল ঠিক করার ধাপ।",s:"YouTube",u:"https://www.youtube.com/watch?v=udHezrKDswE"},
+{c:"tool",g:"profile",t:"টুল",n:"LinkedIn Profile Score Checker",d:"প্রোফাইল URL দিলে ৬০ সেকেন্ডে ০–১০০ স্কোর, সাইনআপ লাগে না।",s:"LinkedOptimizer",u:"https://linkedoptimizer.ai/linkedin-profile-score"},
+{c:"tool",g:"profile",t:"টুল",n:"LinkedIn Profile Gap Analysis",d:"AI স্ক্যান করে headline, About, experience, skills-এর গ্যাপ বলে দেয়।",s:"LinkedOptimizer",u:"https://linkedoptimizer.ai/linkedin-profile-analyzer"},
+{c:"mine",g:"profile",t:"পোস্ট",n:"LinkedIn Headline টেমপ্লেট — চাকরিধারী আর চাকরিখোঁজা, দুজনের জন্যই কপি-পেস্ট রেডি",d:"বাংলায় কপি-পেস্ট রেডি headline টেমপ্লেট — দুই ধরনের প্রোফাইলের জন্য।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/linkedin-profile-headline-templates"},
+{c:"mine",g:"branding",t:"পোস্ট",n:"7 Step Personal Branding Blueprint",d:"৭ ধাপে পার্সোনাল ব্র্যান্ড সাজানোর ব্লুপ্রিন্ট — প্রোফাইলের ভিত্তি।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/7-step-personal-branding-blueprint"},
+{c:"mine",g:"branding",t:"পোস্ট",n:"এই ১টা কারণে আপনার ব্র্যান্ড সফল হচ্ছে না",d:"৯০% ব্র্যান্ড সফল না হওয়ার কারণ — পজিশনিং স্পষ্ট না করা।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/0da"}
 ];
-const pills=document.getElementById("pills"),grid=document.getElementById("grid"),empty=document.getElementById("empty");
-const counts={};R.forEach(r=>counts[r.c]=(counts[r.c]||0)+1);counts.all=R.length;
-CATS.forEach(c=>{const b=document.createElement("button");b.className="pill"+(c.id==="all"?" active":"");b.dataset.cat=c.id;
-b.innerHTML=`${c.label}<span class="n">${counts[c.id]||0}</span>`;b.onclick=()=>{document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));b.classList.add("active");filter(c.id);};pills.appendChild(b);});
-R.forEach(r=>{const el=document.createElement("article");el.className="card";el.dataset.cat=r.c;
+const pills=document.getElementById("pills"),subp=document.getElementById("subpills"),grid=document.getElementById("grid"),empty=document.getElementById("empty");
+let act={g:"all",c:null};
+const gc={};R.forEach(r=>gc[r.g]=(gc[r.g]||0)+1);gc.all=R.length;
+MAINS.forEach(m=>{const b=document.createElement("button");b.className="pill"+(m.id==="all"?" active":"");b.innerHTML=`${m.label}<span class="n">${gc[m.id]||0}</span>`;b.onclick=()=>{act={g:m.id,c:null};document.querySelectorAll("#pills .pill").forEach(p=>p.classList.remove("active"));b.classList.add("active");renderSubs();apply();};pills.appendChild(b);});
+function renderSubs(){subp.innerHTML="";const list=CATS.filter(c=>act.g==="all"||((c.p===act.g||c.p==="cross")&&c.id!==act.g)).map(c=>({c,n:R.filter(r=>(act.g==="all"||r.g===act.g)&&r.c===c.id).length})).filter(x=>x.n>0);list.forEach(x=>{const b=document.createElement("button");b.className="pill sub"+(act.c===x.c.id?" active":"");b.innerHTML=`${x.c.label}<span class="n">${x.n}</span>`;b.onclick=()=>{act.c=(act.c===x.c.id?null:x.c.id);renderSubs();apply();};subp.appendChild(b);});subp.style.display=list.length?"flex":"none";}
+R.forEach(r=>{const el=document.createElement("article");el.className="card";el.dataset.g=r.g;el.dataset.cat=r.c;
 el.innerHTML=`<div class="meta"><span class="chip type">${r.t}</span></div><h3>${r.n}</h3><p>${r.d}</p><span class="src">${r.s}</span><a class="open" href="${r.u}" target="_blank" rel="noopener">খুলুন →</a>`;grid.appendChild(el);});
-function filter(id){let shown=0;document.querySelectorAll(".card").forEach(c=>{const on=id==="all"||c.dataset.cat===id;c.style.display=on?"":"none";if(on)shown++;});empty.style.display=shown?"none":"block";}
+function apply(){let shown=0;document.querySelectorAll(".card").forEach(c=>{const on=(act.g==="all"||c.dataset.g===act.g)&&(!act.c||c.dataset.cat===act.c);c.style.display=on?"":"none";if(on)shown++;});empty.style.display=shown?"none":"block";}
+renderSubs();apply();
 </script>
 </body>
 </html>
