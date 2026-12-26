@@ -83,7 +83,8 @@ const MAINS=[
 {id:"all",label:"সব"},
 {id:"profile",label:"লিংকডইন প্রোফাইল অপটিমাইজেশন"},
 {id:"content",label:"কনটেন্ট স্ট্র্যাটেজি ও রাইটিং"},
-{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং"}];
+{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং"},
+{id:"mine",label:"আমার রিসোর্স"}];
 const CATS=[
 {id:"guide",label:"সম্পূর্ণ গাইড",p:"profile"},
 {id:"course",label:"ফ্রি কোর্স",p:"profile"},
@@ -94,9 +95,11 @@ const CATS=[
 {id:"video",label:"ভিডিও টিউটোরিয়াল",p:"profile"},
 {id:"tool",label:"ফ্রি অডিট টুল",p:"profile"},
 {id:"content",label:"কনটেন্ট স্ট্র্যাটেজি ও রাইটিং",p:"content"},
-{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং",p:"branding"},
-{id:"mine",label:"আমার রিসোর্স",p:"cross"},
-{id:"bd",label:"বাংলাদেশি লেখকদের গাইড ও বই",p:"cross"}];
+{id:"branding",label:"পার্সোনাল ব্র্যান্ডিং",p:"branding"}];
+
+const pills=document.getElementById("pills"),subp=document.getElementById("subpills"),grid=document.getElementById("grid"),empty=document.getElementById("empty");
+let act={g:"all",c:null};
+function inMain(el){const c=el.dataset.cat,g=el.dataset.g;if(act.g==="all")return true;if(act.g==="mine")return c==="mine";return c!=="mine"&&g===act.g;}
 const R=[
 {c:"bd",g:"profile",t:"বই",n:"লিংকড-ইনে ক্যারিয়ার",d:"পুরো বইটাই লিংকডইন-স্পেসিফিক — চ্যাপ্টার ধরে ধরে লেখা, স্ক্রিনশট, চেকলিস্ট ও সামারিসহ।",s:"আব্দুল্লাহ আল মামুন · রুশদা প্রকাশ",u:"https://www.rokomari.com/book/437331/linkdin-e-career"},
 {c:"bd",g:"branding",t:"বই",n:"পার্সোনাল ব্র্যান্ডিং",d:"লিংকডইনসহ পার্সোনাল ব্র্যান্ড গড়ার জনপ্রিয় বাংলা বই — রকমারিতে ৫৯ রিভিউ।",s:"তাজদীন হাসান, সোহান হায়দার, রাফিদ চৌধুরী · অদম্য প্রকাশ",u:"https://www.rokomari.com/book/209998/পার্সোনাল-ব্র্যান্ডিং"},
@@ -141,14 +144,27 @@ const R=[
 {c:"mine",g:"branding",t:"পোস্ট",n:"7 Step Personal Branding Blueprint",d:"৭ ধাপে পার্সোনাল ব্র্যান্ড সাজানোর ব্লুপ্রিন্ট — প্রোফাইলের ভিত্তি।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/7-step-personal-branding-blueprint"},
 {c:"mine",g:"branding",t:"পোস্ট",n:"এই ১টা কারণে আপনার ব্র্যান্ড সফল হচ্ছে না",d:"৯০% ব্র্যান্ড সফল না হওয়ার কারণ — পজিশনিং স্পষ্ট না করা।",s:"Mehedi Akram · Substack",u:"https://mehedi143.substack.com/p/0da"}
 ];
-const pills=document.getElementById("pills"),subp=document.getElementById("subpills"),grid=document.getElementById("grid"),empty=document.getElementById("empty");
-let act={g:"all",c:null};
-const gc={};R.forEach(r=>gc[r.g]=(gc[r.g]||0)+1);gc.all=R.length;
-MAINS.forEach(m=>{const b=document.createElement("button");b.className="pill"+(m.id==="all"?" active":"");b.innerHTML=`${m.label}<span class="n">${gc[m.id]||0}</span>`;b.onclick=()=>{act={g:m.id,c:null};document.querySelectorAll("#pills .pill").forEach(p=>p.classList.remove("active"));b.classList.add("active");renderSubs();apply();};pills.appendChild(b);});
-function renderSubs(){subp.innerHTML="";const list=CATS.filter(c=>act.g==="all"||((c.p===act.g||c.p==="cross")&&c.id!==act.g)).map(c=>({c,n:R.filter(r=>(act.g==="all"||r.g===act.g)&&r.c===c.id).length})).filter(x=>x.n>0);list.forEach(x=>{const b=document.createElement("button");b.className="pill sub"+(act.c===x.c.id?" active":"");b.innerHTML=`${x.c.label}<span class="n">${x.n}</span>`;b.onclick=()=>{act.c=(act.c===x.c.id?null:x.c.id);renderSubs();apply();};subp.appendChild(b);});subp.style.display=list.length?"flex":"none";}
 R.forEach(r=>{const el=document.createElement("article");el.className="card";el.dataset.g=r.g;el.dataset.cat=r.c;
 el.innerHTML=`<div class="meta"><span class="chip type">${r.t}</span></div><h3>${r.n}</h3><p>${r.d}</p><span class="src">${r.s}</span><a class="open" href="${r.u}" target="_blank" rel="noopener">খুলুন →</a>`;grid.appendChild(el);});
-function apply(){let shown=0;document.querySelectorAll(".card").forEach(c=>{const on=(act.g==="all"||c.dataset.g===act.g)&&(!act.c||c.dataset.cat===act.c);c.style.display=on?"":"none";if(on)shown++;});empty.style.display=shown?"none":"block";}
+const gc={};document.querySelectorAll(".card").forEach(el=>{MAINS.forEach(m=>{const c=el.dataset.cat,g=el.dataset.g;const on=(m.id==="all")||(m.id==="mine"?c==="mine":(c!=="mine"&&g===m.id));if(on)gc[m.id]=(gc[m.id]||0)+1;});});
+MAINS.forEach(m=>{const b=document.createElement("button");b.className="pill"+(m.id==="all"?" active":"");b.innerHTML=`${m.label}<span class="n">${gc[m.id]||0}</span>`;b.onclick=()=>{act={g:m.id,c:null};document.querySelectorAll("#pills .pill").forEach(p=>p.classList.remove("active"));b.classList.add("active");renderSubs();apply();};pills.appendChild(b);});
+function renderSubs(){
+ subp.innerHTML="";
+ let list=[];
+ if(act.g==="all"){list=CATS.map(c=>({c,n:[...document.querySelectorAll(".card")].filter(el=>el.dataset.cat===c.id).length}));}
+ else if(act.g==="mine"){list=[];}
+ else{list=CATS.filter(c=>c.p===act.g).map(c=>({c,n:[...document.querySelectorAll(".card")].filter(el=>el.dataset.g===act.g&&el.dataset.cat===c.id).length}));}
+ list=list.filter(x=>x.n>0);
+ const tot=[...document.querySelectorAll(".card")].filter(el=>inMain(el)).length;
+ const allb=document.createElement("button");
+ allb.className="pill sub"+(act.c===null?" active":"");
+ allb.innerHTML=`সব<span class="n">${tot}</span>`;
+ allb.onclick=()=>{act.c=null;renderSubs();apply();};
+ subp.appendChild(allb);
+ list.forEach(x=>{const b=document.createElement("button");b.className="pill sub"+(act.c===x.c.id?" active":"");b.innerHTML=`${x.c.label}<span class="n">${x.n}</span>`;b.onclick=()=>{act.c=(act.c===x.c.id?null:x.c.id);renderSubs();apply();};subp.appendChild(b);});
+ subp.style.display="flex";
+}
+function apply(){let shown=0;document.querySelectorAll(".card").forEach(c=>{const on=inMain(c)&&(!act.c||c.dataset.cat===act.c);c.style.display=on?"":"none";if(on)shown++;});empty.style.display=shown?"none":"block";}
 renderSubs();apply();
 </script>
 </body>
